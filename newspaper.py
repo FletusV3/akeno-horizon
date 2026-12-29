@@ -879,7 +879,7 @@ def _roman(n: int) -> str:
     return ROMAN_NUMS[n - 1] if 1 <= n <= len(ROMAN_NUMS) else str(n)
 
 
-def _render_flights_html(flights: list[dict]) -> str:
+def _render_flights_html(flights: list[dict], sec_num: str = "III") -> str:
     if not flights:
         return ""
     cards = []
@@ -905,7 +905,7 @@ def _render_flights_html(flights: list[dict]) -> str:
     return (
         f"<section id='flights' class='arcana-sec reveal'>"
         f"<div class='sec-head'>"
-        f"<div class='arcana-num'>II</div>"
+        f"<div class='arcana-num'>{sec_num}</div>"
         f"<div class='head-meta'>"
         f"<span class='eyebrow'>✦ ПЕРЕЛЁТЫ ИЗ ХРАБРОВО · KGD</span>"
         f"<h2>Горячие авиабилеты</h2>"
@@ -1090,45 +1090,43 @@ def render_from_state(state: dict) -> Path:
 
     ticker_html = _render_ticker_html(stocks, sections)
     infra_html = _render_telemetry_html(telemetry)
-    flights_html = _render_flights_html(flights)
-    stocks_num = "III" if flights else "II"
-    sec_start = 4 if flights else 3
+    ext_html = (
+        "<section id='arcanatab' class='arcana-sec reveal'>"
+        "<div class='sec-head'>"
+        "<div class='arcana-num'>II</div>"
+        "<div class='head-meta'>"
+        "<span class='eyebrow'>✦ РАСШИРЕНИЕ ДЛЯ CHROME</span>"
+        "<h2>ArcanaTab — твоя стартовая страница</h2>"
+        "</div>"
+        "</div>"
+        "<div class='tarot-card ext-card'>"
+        "<div class='tc-corner tl'>✦</div><div class='tc-corner tr'>✦</div>"
+        "<div class='ext-grid'>"
+        "<div>"
+        "<p class='ext-lead'>Минималистичная новая вкладка для Google Chrome в стиле <b>Таро</b>, <b>Тёмный</b> и <b>Светлый</b> с досками закладок, drag-and-drop, быстрым поиском (<code>Cmd/Ctrl + K</code>) и экспортом/импортом в JSON.</p>"
+        "<ul class='ext-steps'>"
+        "<li><b>1. Скачай и распакуй:</b> нажми кнопку ниже и распакуй архив в постоянную папку.</li>"
+        "<li><b>2. Открой расширения:</b> перейди в <code>chrome://extensions</code> и включи <b>Режим разработчика</b> справа сверху.</li>"
+        "<li><b>3. Установи:</b> нажми <b>Загрузить распакованное расширение</b> и выбери распакованную папку.</li>"
+        "<li><b>4. Пользуйся:</b> открой новую вкладку (<code>Cmd/Ctrl + T</code>), перетаскивай карточки и добавляй сайты в 1 клик через иконку на панели.</li>"
+        "</ul>"
+        "</div>"
+        "<div class='ext-actions'>"
+        "<a class='f-submit ext-btn' href='https://github.com/FletusV3/ArcanaTab/releases/latest/download/ArcanaTab.zip' target='_blank' rel='noopener'>⬇ Скачать ArcanaTab (.zip)</a>"
+        "<a class='act-btn ext-btn-sec' href='https://github.com/FletusV3/ArcanaTab' target='_blank' rel='noopener'>⭐ Открыть на GitHub →</a>"
+        "</div>"
+        "</div>"
+        "</div>"
+        "</section>"
+    )
+    flights_html = _render_flights_html(flights, "III") if flights else ""
+    stocks_idx = 4 if flights else 3
+    stocks_num = _roman(stocks_idx)
+    sec_start = stocks_idx + 1
     stocks_html = _render_stocks_html(stocks, stocks_num)
     news_html = _render_sections_html(sections, blocks, start_num=sec_start)
 
-    ext_idx = len(sections) + sec_start
-    ext_num = _roman(ext_idx)
-    ext_html = (
-        f"<section id='arcanatab' class='arcana-sec reveal'>"
-        f"<div class='sec-head'>"
-        f"<div class='arcana-num'>{ext_num}</div>"
-        f"<div class='head-meta'>"
-        f"<span class='eyebrow'>✦ РАСШИРЕНИЕ ДЛЯ CHROME</span>"
-        f"<h2>ArcanaTab — твоя стартовая страница</h2>"
-        f"</div>"
-        f"</div>"
-        f"<div class='tarot-card ext-card'>"
-        f"<div class='tc-corner tl'>✦</div><div class='tc-corner tr'>✦</div>"
-        f"<div class='ext-grid'>"
-        f"<div>"
-        f"<p class='ext-lead'>Минималистичная новая вкладка для Google Chrome в стиле <b>Таро</b>, <b>Тёмный</b> и <b>Светлый</b> с досками закладок, drag-and-drop, быстрым поиском (<code>Cmd/Ctrl + K</code>) и синхронизацией через аккаунт Chrome.</p>"
-        f"<ul class='ext-steps'>"
-        f"<li><b>1. Скачай и распакуй:</b> нажми кнопку ниже и распакуй архив в постоянную папку.</li>"
-        f"<li><b>2. Открой расширения:</b> перейди в <code>chrome://extensions</code> и включи <b>Режим разработчика</b> справа сверху.</li>"
-        f"<li><b>3. Установи:</b> нажми <b>Загрузить распакованное расширение</b> и выбери распакованную папку.</li>"
-        f"<li><b>4. Пользуйся:</b> открой новую вкладку (<code>Cmd/Ctrl + T</code>), перетаскивай карточки и добавляй сайты в 1 клик через иконку на панели.</li>"
-        f"</ul>"
-        f"</div>"
-        f"<div class='ext-actions'>"
-        f"<a class='f-submit ext-btn' href='https://github.com/FletusV3/ArcanaTab/releases/latest/download/ArcanaTab.zip' target='_blank' rel='noopener'>⬇ Скачать ArcanaTab (.zip)</a>"
-        f"<a class='act-btn ext-btn-sec' href='https://github.com/FletusV3/ArcanaTab' target='_blank' rel='noopener'>⭐ Открыть на GitHub →</a>"
-        f"</div>"
-        f"</div>"
-        f"</div>"
-        f"</section>"
-    )
-
-    vac_num = _roman(ext_idx + 1)
+    vac_num = _roman(len(sections) + sec_start)
     vac_html = (
         f"<section id='vacancies' class='arcana-sec reveal'>"
         f"<div class='sec-head'>"
@@ -1142,14 +1140,13 @@ def render_from_state(state: dict) -> Path:
         f"</section>"
     ) if vac_text else ""
 
-    toc_links = [("infra", "I", "Серверы")]
+    toc_links = [("infra", "I", "Серверы"), ("arcanatab", "II", "ArcanaTab")]
     if flights:
-        toc_links.append(("flights", "II", "Авиабилеты"))
+        toc_links.append(("flights", "III", "Авиабилеты"))
     toc_links.append(("stocks", stocks_num, "Биржа"))
     for idx, s in enumerate(sections, start=sec_start):
         short_t = s.get("title", "").split(":")[0].split(" и ")[0]
         toc_links.append((s.get("id", ""), _roman(idx), short_t))
-    toc_links.append(("arcanatab", ext_num, "ArcanaTab"))
     if vac_text:
         toc_links.append(("vacancies", vac_num, "Вакансии"))
     nav_html = "".join(
@@ -1804,10 +1801,10 @@ def render_from_state(state: dict) -> Path:
 
 <main>
   {infra_html}
+  {ext_html}
   {flights_html}
   {stocks_html}
   {news_html}
-  {ext_html}
   {vac_html}
 </main>
 
