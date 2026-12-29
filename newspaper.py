@@ -1120,7 +1120,7 @@ def render_from_state(state: dict) -> Path:
         f"</ul>"
         f"</div>"
         f"<div class='ext-actions'>"
-        f"<a class='f-submit ext-btn' href='https://github.com/FletusV3/ArcanaTab/archive/refs/heads/main.zip' target='_blank' rel='noopener'>⬇ Скачать ArcanaTab (.zip)</a>"
+        f"<a class='f-submit ext-btn' href='https://github.com/FletusV3/ArcanaTab/releases/latest/download/ArcanaTab.zip' target='_blank' rel='noopener'>⬇ Скачать ArcanaTab (.zip)</a>"
         f"<a class='act-btn ext-btn-sec' href='https://github.com/FletusV3/ArcanaTab' target='_blank' rel='noopener'>⭐ Открыть на GitHub →</a>"
         f"</div>"
         f"</div>"
