@@ -512,8 +512,19 @@ def list_ticktick_tasks(all_lists: bool = True, upcoming_only: bool = False) -> 
             proj_name = proj.get("name", "Список")
             if not proj_id:
                 continue
-            dreq = urllib.request.Request(f"https://api.ticktick.com/open/v1/project/{proj_id}/data", headers=headers)
-            pdata = json.loads(urllib.request.urlopen(dreq, timeout=10).read().decode("utf-8"))
+            pdata = None
+            for attempt in range(2):
+                try:
+                    dreq = urllib.request.Request(f"https://api.ticktick.com/open/v1/project/{proj_id}/data", headers=headers)
+                    pdata = json.loads(urllib.request.urlopen(dreq, timeout=10).read().decode("utf-8"))
+                    break
+                except Exception as pe:
+                    if attempt == 0:
+                        time.sleep(0.6)
+                    else:
+                        log.warning("TickTick project %s (%s) failed: %s", proj_name, proj_id, pe)
+            if not pdata:
+                continue
             tasks = [t for t in pdata.get("tasks", []) if t.get("status", 0) == 0]
             if not tasks:
                 continue
