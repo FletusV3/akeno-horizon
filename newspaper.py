@@ -1096,7 +1096,39 @@ def render_from_state(state: dict) -> Path:
     stocks_html = _render_stocks_html(stocks, stocks_num)
     news_html = _render_sections_html(sections, blocks, start_num=sec_start)
 
-    vac_num = _roman(len(sections) + sec_start)
+    ext_idx = len(sections) + sec_start
+    ext_num = _roman(ext_idx)
+    ext_html = (
+        f"<section id='arcanatab' class='arcana-sec reveal'>"
+        f"<div class='sec-head'>"
+        f"<div class='arcana-num'>{ext_num}</div>"
+        f"<div class='head-meta'>"
+        f"<span class='eyebrow'>✦ РАСШИРЕНИЕ ДЛЯ CHROME</span>"
+        f"<h2>ArcanaTab — твоя стартовая страница</h2>"
+        f"</div>"
+        f"</div>"
+        f"<div class='tarot-card ext-card'>"
+        f"<div class='tc-corner tl'>✦</div><div class='tc-corner tr'>✦</div>"
+        f"<div class='ext-grid'>"
+        f"<div>"
+        f"<p class='ext-lead'>Минималистичная новая вкладка для Google Chrome в стиле <b>Таро</b>, <b>Тёмный</b> и <b>Светлый</b> с досками закладок, drag-and-drop, быстрым поиском (<code>Cmd/Ctrl + K</code>) и синхронизацией через аккаунт Chrome.</p>"
+        f"<ul class='ext-steps'>"
+        f"<li><b>1. Скачай и распакуй:</b> нажми кнопку ниже и распакуй архив в постоянную папку.</li>"
+        f"<li><b>2. Открой расширения:</b> перейди в <code>chrome://extensions</code> и включи <b>Режим разработчика</b> справа сверху.</li>"
+        f"<li><b>3. Установи:</b> нажми <b>Загрузить распакованное расширение</b> и выбери распакованную папку.</li>"
+        f"<li><b>4. Пользуйся:</b> открой новую вкладку (<code>Cmd/Ctrl + T</code>), перетаскивай карточки и добавляй сайты в 1 клик через иконку на панели.</li>"
+        f"</ul>"
+        f"</div>"
+        f"<div class='ext-actions'>"
+        f"<a class='f-submit ext-btn' href='https://github.com/FletusV3/ArcanaTab/archive/refs/heads/main.zip' target='_blank' rel='noopener'>⬇ Скачать ArcanaTab (.zip)</a>"
+        f"<a class='act-btn ext-btn-sec' href='https://github.com/FletusV3/ArcanaTab' target='_blank' rel='noopener'>⭐ Открыть на GitHub →</a>"
+        f"</div>"
+        f"</div>"
+        f"</div>"
+        f"</section>"
+    )
+
+    vac_num = _roman(ext_idx + 1)
     vac_html = (
         f"<section id='vacancies' class='arcana-sec reveal'>"
         f"<div class='sec-head'>"
@@ -1117,6 +1149,7 @@ def render_from_state(state: dict) -> Path:
     for idx, s in enumerate(sections, start=sec_start):
         short_t = s.get("title", "").split(":")[0].split(" и ")[0]
         toc_links.append((s.get("id", ""), _roman(idx), short_t))
+    toc_links.append(("arcanatab", ext_num, "ArcanaTab"))
     if vac_text:
         toc_links.append(("vacancies", vac_num, "Вакансии"))
     nav_html = "".join(
@@ -1649,6 +1682,16 @@ def render_from_state(state: dict) -> Path:
   .prose-box {{ font-size: .94rem; line-height: 1.7; }}
   .prose-box a {{ color: var(--lavender); }}
 
+  /* EXTENSION CARD */
+  .ext-grid {{ display: grid; grid-template-columns: 1fr 250px; gap: 24px; align-items: center; }}
+  .ext-lead {{ margin: 0 0 12px; font-size: .94rem; color: var(--text); }}
+  .ext-steps {{ margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; color: #cfc7e6; }}
+  .ext-steps code {{ background: rgba(139,92,246,0.18); color: var(--lavender); padding: 1px 6px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; }}
+  .ext-actions {{ display: flex; flex-direction: column; gap: 10px; }}
+  .ext-btn {{ text-align: center; text-decoration: none; margin-top: 0; }}
+  .ext-btn-sec {{ text-decoration: none; justify-content: center; }}
+  @media (max-width: 760px) {{ .ext-grid {{ grid-template-columns: 1fr; gap: 16px; }} }}
+
   /* SCROLL REVEAL */
   .reveal {{ opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0ms); }}
   .reveal.visible {{ opacity: 1; transform: translateY(0); }}
@@ -1764,6 +1807,7 @@ def render_from_state(state: dict) -> Path:
   {flights_html}
   {stocks_html}
   {news_html}
+  {ext_html}
   {vac_html}
 </main>
 
